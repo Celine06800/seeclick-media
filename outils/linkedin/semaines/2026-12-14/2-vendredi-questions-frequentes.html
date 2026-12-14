@@ -1,0 +1,88 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><link rel="stylesheet" href="../../base.css">
+<!-- Vidéo animée 1080×1350, 20 s. Rendu image par image : window.setT(secondes). Aperçu dans un navigateur : ?play -->
+<style>
+ .sc{position:absolute;left:72px;right:72px;top:96px;bottom:220px}
+ .sc h1{font-size:86px;margin-top:34px}
+ .zone{position:absolute;left:0;right:0;top:330px}
+ .bulle{position:absolute;display:flex;flex-direction:column;gap:8px;background:#1A1E24;border:1px solid #2A2F37;border-radius:24px 24px 24px 6px;padding:22px 30px;box-shadow:0 12px 34px rgba(0,0,0,.45);font:500 34px Inter;max-width:700px}
+ .bulle small{font:600 21px Inter;letter-spacing:.12em;color:#7E8894;text-transform:uppercase}
+ .jauge{position:absolute;left:0;right:0;bottom:0}
+ .jauge .h{display:flex;justify-content:space-between;font:600 30px Inter;color:#C9D0D8;margin-bottom:14px}
+ .jauge .h b{font-family:"Inter Display";font-weight:800;font-size:40px;color:#fff}
+ .rail{height:50px;border-radius:16px;background:#1A1E24;border:1px solid #2A2F37;overflow:hidden}
+ .rail div{height:100%;border-radius:14px}
+ .compte{position:absolute;right:0;top:0;text-align:right;font:600 26px Inter;letter-spacing:.1em;color:#AEB6C0}
+ .compte b{display:block;font-family:"Inter Display";font-weight:800;font-size:110px;letter-spacing:-.03em;color:var(--orange);line-height:1}
+ .carte .ligne{font-size:34px;padding:24px 0}
+ .carte .t{font:700 32px Inter;margin-bottom:6px}
+ .notif{position:absolute;right:-10px;top:-34px;background:#fff;color:#0B0D10;font:700 26px Inter;padding:12px 22px;border-radius:40px;display:flex;align-items:center;gap:12px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+ .notif:before{content:"";width:14px;height:14px;border-radius:50%;background:var(--orange)}
+ .gros{font-family:"Inter Display";font-weight:800;font-size:60px;letter-spacing:-.02em;line-height:1.1}
+</style></head><body>
+<section class="slide" id="v">
+  <p class="sur">Cas fictif · auto-école</p>
+
+  <!-- Scène A : avant -->
+  <div class="sc" id="A">
+    <h1 style="margin-top:64px">Les mêmes questions, <span class="o">toute la journée.</span></h1>
+    <div class="zone" style="height:600px">
+      <div class="bulle" data-in="0" style="left:0;top:0;transform:rotate(-2deg)"><small>SMS</small>Vous êtes ouverts samedi ?</div>
+      <div class="bulle" data-in="0" style="left:50px;top:150px;transform:rotate(1.5deg)"><small>Site</small>Il faut quels papiers pour l'inscription ?</div>
+      <div class="bulle" data-in="1.4" style="left:20px;top:270px;transform:rotate(-1deg)"><small>Téléphone</small>Le code, c'est en ligne ?</div>
+      <div class="bulle" data-in="2.6" style="left:200px;top:385px;transform:rotate(2deg)"><small>Messagerie</small>Il reste des places en janvier ?</div>
+      <div class="compte">Questions reçues<b id="n">0</b></div>
+      <div class="jauge" style="bottom:-30px"><div class="h"><span>Énergie de Nadia</span><b id="pa">90 %</b></div><div class="rail"><div id="ja" style="width:90%;background:var(--orange)"></div></div></div>
+    </div>
+  </div>
+
+  <!-- Scène B : après -->
+  <div class="sc" id="B">
+    <h1 style="margin-top:64px">Un assistant répond. <span class="o">Nadia garde la main.</span></h1>
+    <div class="zone">
+      <div class="carte" style="margin-top:40px">
+        <div class="notif" data-in="11.8">1 demande pour Nadia</div>
+        <div class="t">L'assistant de l'auto-école</div>
+        <div class="ligne" data-in="9.2"><span class="ok"></span>Question fréquente : votre réponse validée</div>
+        <div class="ligne" data-in="10.6"><span class="ok"></span>Question hors cadre : il la transmet à Nadia</div>
+        <div class="ligne" data-in="12.4"><span class="ok"></span>Chaque soir : le résumé des demandes</div>
+      </div>
+      <div class="jauge" style="top:520px;bottom:auto"><div class="h"><span>Énergie de Nadia</span><b id="pb">15 %</b></div><div class="rail"><div id="jb" style="width:15%;background:var(--orange)"></div></div></div>
+    </div>
+  </div>
+
+  <!-- Scène C : fin -->
+  <div class="sc" id="C">
+    <h1 style="margin-top:64px">Le répétitif pour l'outil. <span class="o">Le reste pour vous.</span></h1>
+    <div class="zone">
+      <div class="carte neutre" style="margin-top:40px">
+        <div class="ligne"><span class="ok"></span>Vos réponses, validées une fois</div>
+        <div class="ligne"><span class="ok"></span>Les cas particuliers restent à vous</div>
+        <div class="ligne"><span class="ok"></span>Rien d'important ne se perd</div>
+      </div>
+      <p class="gros" style="margin-top:70px">Faites le diagnostic IA<br><span class="o">de votre entreprise.</span></p>
+    </div>
+  </div>
+
+  <p class="source" style="bottom:196px">Cas, questions et chiffres de la vidéo fictifs.</p>
+  <div class="pied"><img src="../../../../media/seeclick-logo-horizontal-negatif.svg" alt=""><div class="cta">Diagnostic IA <span style="display:inline;color:var(--orange);font-weight:600">sans engagement</span><span>seeclick.fr</span></div></div>
+</section>
+<script>
+const $=s=>document.querySelector(s), cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>1-Math.pow(1-cl(x),3);
+const fen=(t,a,b,f=.45)=>Math.min(ease((t-a)/f), b==null?1:ease((b-t)/f)); // fondu entrée/sortie
+const scenes={A:[-1,8.2],B:[8.2,16.2],C:[16.2,null]};
+function setT(t){
+  for(const [id,[a,b]] of Object.entries(scenes)){const e=$('#'+id),o=fen(t,a,b);e.style.opacity=o;e.style.transform=`translateY(${(1-o)*30}px)`}
+  document.querySelectorAll('[data-in]').forEach(e=>{const i=+e.dataset.in;const o=i<=0?1:ease((t-i)/.35);
+    e.style.opacity=o; const r=(e.style.transform.match(/rotate\([^)]*\)/)||[''])[0];
+    e.style.transform=`${r} translateY(${(1-o)*24}px) scale(${.94+.06*o})`});
+  // scène A : compteur et énergie qui baisse
+  const k=ease(t/7.2); $('#n').textContent=Math.round(4+33*k);
+  const ea=Math.round(90-75*k); $('#pa').textContent=ea+' %'; $('#ja').style.width=ea+'%'; $('#ja').style.background=ea<35?'#E5484D':'#FF6600';
+  // scène B : l'énergie remonte
+  const kb=ease((t-12.8)/2.6); const eb=Math.round(15+65*kb); $('#pb').textContent=eb+' %'; $('#jb').style.width=eb+'%'; $('#jb').style.background=eb<35?'#E5484D':'#FF6600';
+}
+window.setT=setT; setT(0);
+if(location.search.includes('play')){const t0=performance.now();(function f(){setT(((performance.now()-t0)/1000)%20);requestAnimationFrame(f)})()}
+</script>
+</body></html>
