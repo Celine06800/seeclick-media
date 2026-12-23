@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>SEECLICK – Vœux 2027</title>
+<link rel="stylesheet" href="../../base.css">
+<style>
+@font-face{font-family:"Inter";font-weight:400;src:url(../../fonts/inter-latin-400-normal.woff2)}
+@font-face{font-family:"Inter";font-weight:500;src:url(../../fonts/inter-latin-500-normal.woff2)}
+@font-face{font-family:"Inter";font-weight:600;src:url(../../fonts/inter-latin-600-normal.woff2)}
+.slide:before{right:-60px;top:-215px;width:1200px;height:1200px;background:radial-gradient(circle,rgba(255,102,0,.26),rgba(255,102,0,0) 62%)}
+.cadran{position:absolute;left:0;top:0;width:1080px;height:760px}
+.sur{position:absolute;left:72px;top:750px}
+h1{position:absolute;left:72px;top:796px;margin:0;font-size:95px;line-height:1.06}
+.txt{position:absolute;left:72px;top:1046px;margin:0;font-size:36px}
+</style>
+</head>
+<body>
+<section class="slide">
+  <!-- Cadran : presque minuit, le passage à la nouvelle année en orange -->
+  <svg class="cadran" viewBox="0 0 1080 760" id="cadran" fill="none" stroke-linecap="round"></svg>
+  <p class="sur">Belles fêtes de fin d’année</p>
+  <h1>Pour 2027, nous vous<br>souhaitons <span class="o">du temps.</span></h1>
+  <p class="txt">Pour vos proches, vos idées et votre métier.</p>
+  <div class="pied">
+    <img src="../../../../media/seeclick-logo-horizontal-negatif.svg" alt="SEECLICK">
+    <div class="cta">Meilleurs vœux<span>seeclick.fr</span></div>
+  </div>
+</section>
+<script>
+const cx = 540, cy = 385, R = 290;
+const pt = (deg, r) => { const a = (deg - 90) * Math.PI / 180; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; };
+const trait = (deg, r1, r2, couleur, l) => { const [x1, y1] = pt(deg, r1), [x2, y2] = pt(deg, r2);
+  return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${couleur}" stroke-width="${l}"/>`; };
+let s = '';
+for (let i = 0; i < 60; i++) {
+  const h = i % 5 === 0;
+  s += trait(i * 6, h ? R - 30 : R - 14, R, i === 0 ? '#FF6600' : h ? '#C9D0D8' : '#4A525D', i === 0 ? 8 : h ? 4 : 2.5);
+}
+s += trait(359.5, -34, 158, '#FFFFFF', 9);
+s += trait(354, -44, 236, '#FFFFFF', 5);
+s += `<circle cx="${cx}" cy="${cy}" r="11" fill="#FF6600"/>`;
+document.getElementById('cadran').innerHTML = s;
+</script>
+</body>
+</html>
