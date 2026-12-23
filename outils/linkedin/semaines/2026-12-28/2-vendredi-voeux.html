@@ -17,9 +17,9 @@ h1{position:absolute;left:72px;top:796px;margin:0;font-size:95px;line-height:1.0
 </head>
 <body>
 <section class="slide">
-  <!-- Cadran : presque minuit, le passage à la nouvelle année en orange -->
+  <!-- Cadran : minuit une, le passage à la nouvelle année en orange -->
   <svg class="cadran" viewBox="0 0 1080 760" id="cadran" fill="none" stroke-linecap="round"></svg>
-  <p class="sur">Belles fêtes de fin d’année</p>
+  <p class="sur">Bonne année</p>
   <h1>Pour 2027, nous vous<br>souhaitons <span class="o">du temps.</span></h1>
   <p class="txt">Pour vos proches, vos idées et votre métier.</p>
   <div class="pied">
@@ -37,8 +37,8 @@ for (let i = 0; i < 60; i++) {
   const h = i % 5 === 0;
   s += trait(i * 6, h ? R - 30 : R - 14, R, i === 0 ? '#FF6600' : h ? '#C9D0D8' : '#4A525D', i === 0 ? 8 : h ? 4 : 2.5);
 }
-s += trait(359.5, -34, 158, '#FFFFFF', 9);
-s += trait(354, -44, 236, '#FFFFFF', 5);
+s += trait(0.5, -34, 158, '#FFFFFF', 9);
+s += trait(6, -44, 236, '#FFFFFF', 5);
 s += `<circle cx="${cx}" cy="${cy}" r="11" fill="#FF6600"/>`;
 document.getElementById('cadran').innerHTML = s;
 </script>
